@@ -1,0 +1,202 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id                 String  @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?  @db.Text
+  access_token       String?  @db.Text
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?  @db.Text
+  session_state      String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  accounts      Account[]
+  sessions      Session[]
+
+  // my stuff
+  userOrgs      UserOrg[]
+  ownedOrgs     Org[]     @relation("Owner")
+  leaderboards  Leaderboard[] @relation("LeaderboardCreator")
+  leaderboardEntrys LeaderboardUser[] @relation("LeaderboardUser")
+  leaderboardPointsIssued LeaderboardLog[] @relation("LeaderboardLogIssuer")
+  leaderboardPointsReceived LeaderboardLog[] @relation("LeaderboardLogReceiver")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+enum OrgType {
+  Fraternity
+  Sorority
+  Other
+}
+
+model UserOrg {
+  // linked to the org and the user
+  userId String 
+  user User @relation(fields: [userId], references: [id])
+  orgId String
+  org Org @relation(fields: [orgId], references: [id])
+  
+  // org user fields
+  owner Boolean @default(false)
+  joinedAt DateTime @default(now())
+  scopes String[]
+  standing String?
+
+  // relations
+  groups OrgGroupUser[]
+
+  @@id([userId, orgId])
+  @@unique([userId, orgId])
+}
+
+model OrgLeaderboardFeature {
+  id String @id @default(cuid())
+  enabled Boolean @default(true)
+  
+  // relation to org
+  orgId String @unique()
+  org Org @relation("OrgLeaderboardFeature", fields: [orgId], references: [id])
+}
+
+model Leaderboard {
+  id String @id @default(cuid())
+
+  // owner relation
+  ownerId String
+  owner User @relation("LeaderboardCreator", fields: [ownerId], references: [id])
+
+  // org relation
+  orgId String
+  org Org @relation(fields: [orgId], references: [id])
+
+  // submission entry
+  users LeaderboardUser[]
+  logs LeaderboardLog[]
+
+  name String
+  description String?
+}
+
+model LeaderboardLog {
+  id String @id @default(cuid())
+
+  issuerId String
+  issuer User @relation("LeaderboardLogIssuer", fields: [issuerId], references: [id])
+  receiverId String
+  receiver User @relation("LeaderboardLogReceiver", fields: [receiverId], references: [id])
+  leaderboardId String
+  leaderboard Leaderboard @relation(fields: [leaderboardId], references: [id])
+
+  points Int
+  reason String
+  createdAt DateTime @default(now())
+}
+
+model LeaderboardUser {
+  userId String
+  user User @relation("LeaderboardUser", fields: [userId], references: [id])
+
+  leaderboardId String
+  leaderboard Leaderboard @relation(fields: [leaderboardId], references: [id])
+
+  points Int @default(0)
+
+  @@id([userId, leaderboardId])
+}
+
+model OrgGroupUser {
+  groupId String
+  group OrgGroup @relation(fields: [groupId], references: [id])
+  userId String
+  user UserOrg @relation(fields: [userId, groupId], references: [userId, orgId])
+
+  @@id([userId, groupId])
+}
+
+model OrgGroup {
+  id String @id @default(cuid())
+
+  orgId String
+  org Org @relation(fields: [orgId], references: [id])
+  memberCount Int @default(0)
+
+  name String
+  defaultGroup Boolean @default(false)
+  scopes String[]
+  users OrgGroupUser[]
+}
+
+model OrgInvite {
+  id String @id @default(cuid())
+
+  orgId String
+  org Org @relation(fields: [orgId], references: [id])
+}
+
+model Org {
+  id String @id @unique
+  name String
+  type OrgType
+  memberCount Int
+  logo String?
+  banner String?
+  createdAt DateTime @default(now())
+  users UserOrg[]
+  features String[]
+  owner User @relation("Owner", fields: [ownerId], references: [id])
+  ownerId String
+
+  // groups
+  groups OrgGroup[]
+
+  // add user settings
+  open Boolean @default(false)
+  enablePassword Boolean @default(true)
+  joinPassword String @default("password")
+  invites OrgInvite[]
+
+  // features
+  leaderboardFeature OrgLeaderboardFeature? @relation("OrgLeaderboardFeature")
+  leaderboards Leaderboard[]
+
+}
