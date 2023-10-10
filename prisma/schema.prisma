@@ -11,18 +11,18 @@ datasource db {
 }
 
 model Account {
-  id                 String  @id @default(cuid())
-  userId             String
-  type               String
-  provider           String
-  providerAccountId  String
-  refresh_token      String?  @db.Text
-  access_token       String?  @db.Text
-  expires_at         Int?
-  token_type         String?
-  scope              String?
-  id_token           String?  @db.Text
-  session_state      String?
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -47,12 +47,12 @@ model User {
   sessions      Session[]
 
   // my stuff
-  userOrgs      UserOrg[]
-  ownedOrgs     Org[]     @relation("Owner")
-  leaderboards  Leaderboard[] @relation("LeaderboardCreator")
-  leaderboardEntrys LeaderboardUser[] @relation("LeaderboardUser")
-  leaderboardPointsIssued LeaderboardLog[] @relation("LeaderboardLogIssuer")
-  leaderboardPointsReceived LeaderboardLog[] @relation("LeaderboardLogReceiver")
+  userOrgs                  UserOrg[]
+  ownedOrgs                 Org[]             @relation("Owner")
+  leaderboards              Leaderboard[]     @relation("LeaderboardCreator")
+  leaderboardEntrys         LeaderboardUser[] @relation("LeaderboardUser")
+  leaderboardPointsIssued   LeaderboardLog[]  @relation("LeaderboardLogIssuer")
+  leaderboardPointsReceived LeaderboardLog[]  @relation("LeaderboardLogReceiver")
 }
 
 model VerificationToken {
@@ -71,15 +71,15 @@ enum OrgType {
 
 model UserOrg {
   // linked to the org and the user
-  userId String 
-  user User @relation(fields: [userId], references: [id])
-  orgId String
-  org Org @relation(fields: [orgId], references: [id])
-  
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+  orgId  String
+  org    Org    @relation(fields: [orgId], references: [id])
+
   // org user fields
-  owner Boolean @default(false)
+  owner    Boolean  @default(false)
   joinedAt DateTime @default(now())
-  scopes String[]
+  scopes   String[]
   standing String?
 
   // relations
@@ -90,12 +90,12 @@ model UserOrg {
 }
 
 model OrgLeaderboardFeature {
-  id String @id @default(cuid())
+  id      String  @id @default(cuid())
   enabled Boolean @default(true)
-  
+
   // relation to org
   orgId String @unique()
-  org Org @relation("OrgLeaderboardFeature", fields: [orgId], references: [id])
+  org   Org    @relation("OrgLeaderboardFeature", fields: [orgId], references: [id])
 }
 
 model Leaderboard {
@@ -103,41 +103,41 @@ model Leaderboard {
 
   // owner relation
   ownerId String
-  owner User @relation("LeaderboardCreator", fields: [ownerId], references: [id])
+  owner   User   @relation("LeaderboardCreator", fields: [ownerId], references: [id])
 
   // org relation
   orgId String
-  org Org @relation(fields: [orgId], references: [id])
+  org   Org    @relation(fields: [orgId], references: [id])
 
   // submission entry
   users LeaderboardUser[]
-  logs LeaderboardLog[]
+  logs  LeaderboardLog[]
 
-  name String
+  name        String
   description String?
 }
 
 model LeaderboardLog {
   id String @id @default(cuid())
 
-  issuerId String
-  issuer User @relation("LeaderboardLogIssuer", fields: [issuerId], references: [id])
-  receiverId String
-  receiver User @relation("LeaderboardLogReceiver", fields: [receiverId], references: [id])
+  issuerId      String
+  issuer        User        @relation("LeaderboardLogIssuer", fields: [issuerId], references: [id])
+  receiverId    String
+  receiver      User        @relation("LeaderboardLogReceiver", fields: [receiverId], references: [id])
   leaderboardId String
-  leaderboard Leaderboard @relation(fields: [leaderboardId], references: [id])
+  leaderboard   Leaderboard @relation(fields: [leaderboardId], references: [id])
 
-  points Int
-  reason String
+  points    Int
+  reason    String
   createdAt DateTime @default(now())
 }
 
 model LeaderboardUser {
   userId String
-  user User @relation("LeaderboardUser", fields: [userId], references: [id])
+  user   User   @relation("LeaderboardUser", fields: [userId], references: [id])
 
   leaderboardId String
-  leaderboard Leaderboard @relation(fields: [leaderboardId], references: [id])
+  leaderboard   Leaderboard @relation(fields: [leaderboardId], references: [id])
 
   points Int @default(0)
 
@@ -146,57 +146,78 @@ model LeaderboardUser {
 
 model OrgGroupUser {
   groupId String
-  group OrgGroup @relation(fields: [groupId], references: [id])
-  userId String
-  user UserOrg @relation(fields: [userId, groupId], references: [userId, orgId])
+  group   OrgGroup @relation(fields: [groupId], references: [id])
+  userId  String
+  user    UserOrg  @relation(fields: [userId, orgId], references: [userId, orgId])
+  orgId  String
+  org    Org  @relation(fields: [orgId], references: [id])
 
-  @@id([userId, groupId])
+  @@id([userId, groupId, orgId])
 }
 
 model OrgGroup {
   id String @id @default(cuid())
 
-  orgId String
-  org Org @relation(fields: [orgId], references: [id])
-  memberCount Int @default(0)
+  orgId       String
+  org         Org    @relation(fields: [orgId], references: [id])
+  memberCount Int    @default(0)
 
-  name String
-  defaultGroup Boolean @default(false)
-  scopes String[]
-  users OrgGroupUser[]
+  color        String?
+  name         String
+  defaultGroup Boolean        @default(false)
+  scopes       String[]
+  users        OrgGroupUser[]
 }
 
 model OrgInvite {
   id String @id @default(cuid())
 
   orgId String
-  org Org @relation(fields: [orgId], references: [id])
+  org   Org    @relation(fields: [orgId], references: [id])
+}
+
+model RushUser {
+  id String @id @default(cuid())
+  name String
+  phone String
+  grade String
+  picture String
+
+  questionAnswers Json[]
+  org             Org?    @relation(fields: [orgId], references: [id])
+  orgId           String?
 }
 
 model Org {
-  id String @id @unique
-  name String
-  type OrgType
+  id          String    @id @unique
+  name        String
+  type        OrgType
   memberCount Int
-  logo String?
-  banner String?
-  createdAt DateTime @default(now())
-  users UserOrg[]
-  features String[]
-  owner User @relation("Owner", fields: [ownerId], references: [id])
-  ownerId String
+  logo        String?
+  banner      String?
+  createdAt   DateTime  @default(now())
+  users       UserOrg[]
+  features    String[]
+  owner       User      @relation("Owner", fields: [ownerId], references: [id])
+  ownerId     String
 
   // groups
   groups OrgGroup[]
+  groupUsers OrgGroupUser[]
 
   // add user settings
-  open Boolean @default(false)
-  enablePassword Boolean @default(true)
-  joinPassword String @default("password")
-  invites OrgInvite[]
+  open           Boolean     @default(false)
+  enablePassword Boolean     @default(true)
+  joinPassword   String      @default("password")
+  invites        OrgInvite[]
 
   // features
   leaderboardFeature OrgLeaderboardFeature? @relation("OrgLeaderboardFeature")
-  leaderboards Leaderboard[]
+  leaderboards       Leaderboard[]
 
+  // rush settings
+  rushOpen      Boolean    @default(false)
+  rushQuestions String[]
+  rushCompletion String? @default("You have successfully submitted your rush form. You will be contacted shortly.")
+  rushes        RushUser[]
 }
