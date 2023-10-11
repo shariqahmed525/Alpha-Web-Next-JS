@@ -12,7 +12,7 @@ interface Props {
 const SettingsSidebar = ({ orgId }: Props) => {
   const activeItem = usePathname().split('/')[4]
 
-  return <div className="border-r dark:border-neutral-700 h-full">
+  return <div className="border-r dark:border-neutral-500 h-full">
     <div className="p-4">
       <SettingsNavItem
         href={`/orgs/${orgId}/settings`}

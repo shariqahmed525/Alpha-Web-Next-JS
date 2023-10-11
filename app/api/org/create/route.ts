@@ -6,6 +6,8 @@ import { getServerSession } from "next-auth"
 import { authOptions } from "../../auth/[...nextauth]/route"
 import { NextRequest, NextResponse } from "next/server"
 import { formdata } from "@/lib/formdata"
+import { createId } from "@paralleldrive/cuid2"
+import { AddOrgUserToGroup } from "@/lib/controllers/groups"
 
 export const POST = async (req: NextRequest) => {
   // ensure logged in
@@ -26,6 +28,7 @@ export const POST = async (req: NextRequest) => {
 
   // create a uuid for the new org
   const id = data.readableId
+  const defaultGroupId = createId()
 
   // upload the logo if there is one
   let logo: string | undefined
@@ -50,19 +53,21 @@ export const POST = async (req: NextRequest) => {
     users: {
       create: {
         owner: true,
-        user: { connect: { id: session.user.id } },
-        scopes: ['admin']
+        user: { connect: { id: session.user.id } }
       }
     },
     groups: {
       create: {
+        id: defaultGroupId,
         name: 'All Members',
         scopes: [],
-        defaultGroup: true
+        defaultGroup: true,
       }
     },
     memberCount: 1,
   })
+
+  await AddOrgUserToGroup(id, defaultGroupId, session.user.id)
 
   return NextResponse.json(newOrg, { status: 200 })
 }

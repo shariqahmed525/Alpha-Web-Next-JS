@@ -34,7 +34,7 @@ const OrgGroupsPage = ({ params }: { params: { orgID: string } }) => {
           </div>
           <div className="grow">
             <div className="font-bold">{g.name}</div>
-            <div>Everyone who joins will automatically be added to this group.</div>
+            <div className="text-sm dark:text-neutral-200 text-neutral-800">Everyone who joins will automatically be added to this group.</div>
           </div>
           <div>
             <MdArrowForward size={24} />

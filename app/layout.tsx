@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { SessionProvider } from 'next-auth/react'
 import { Inter } from 'next/font/google'
 import SessionContext from './sessionContext'
+import Navbar from '@/components/nav/Navbar'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -18,9 +19,14 @@ export default async function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className + ' dark:text-white dark:bg-black'}>
+      <body className={inter.className + ' dark:text-white dark:bg-black h-screen w-full'}>
         <SessionContext>
-          {children}
+          <div className="h-screen">
+            <Navbar />
+            <div className="dark:bg-neutral-900 h-[calc(100vh-4rem)]">
+              {children}
+            </div>
+          </div>
         </SessionContext>
       </body>
     </html>

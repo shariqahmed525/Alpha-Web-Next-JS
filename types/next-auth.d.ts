@@ -4,6 +4,7 @@ interface SessionOrg {
   name: string
   id: string
   logo?: string | null
+  scopes: string[]
   administrator: boolean
 }
 

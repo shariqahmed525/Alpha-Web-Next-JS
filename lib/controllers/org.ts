@@ -1,5 +1,6 @@
 import { Prisma } from '@prisma/client'
 import { prisma } from '../prisma'
+import { cache } from 'react'
 
 
 export async function GetOrg(id: string) {
@@ -7,6 +8,8 @@ export async function GetOrg(id: string) {
     where: { id }
   })
 }
+
+export const CacheGetOrg = cache((orgId: string) => GetOrg(orgId))
 
 export async function FindOrg(where: Prisma.OrgWhereInput) {
   return await prisma.org.findFirst({ where })

@@ -17,7 +17,7 @@ const OrgLayout = async ({ children, params }: { children: ReactNode, params: { 
   // get org
   const org = await CacheGetOrg(session.user.id, params.orgID)
 
-  return <div className="flex flex-col h-full">
+  return <div className="flex h-full">
     <OrgNavbar orgUser={org} />
     <div className="grow">
       {children}

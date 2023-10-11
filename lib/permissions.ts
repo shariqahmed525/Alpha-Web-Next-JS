@@ -15,6 +15,16 @@ export const PermissionsInfoList = [
     name: 'Group Admin',
     description: 'Can manage groups and group members',
     scope: 'group_admin'
+  },
+  {
+    name: 'Rush Admin',
+    description: 'Can manage all rush settings and potential new members',
+    scope: 'rush_admin'
+  },
+  {
+    name: 'Invite Members',
+    description: 'Can invite new members to the organization',
+    scope: 'invite_members'
   }
 ] as const
 

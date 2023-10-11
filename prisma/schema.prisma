@@ -53,6 +53,7 @@ model User {
   leaderboardEntrys         LeaderboardUser[] @relation("LeaderboardUser")
   leaderboardPointsIssued   LeaderboardLog[]  @relation("LeaderboardLogIssuer")
   leaderboardPointsReceived LeaderboardLog[]  @relation("LeaderboardLogReceiver")
+  OrgGroupUser              OrgGroupUser[]
 }
 
 model VerificationToken {
@@ -145,12 +146,15 @@ model LeaderboardUser {
 }
 
 model OrgGroupUser {
-  groupId String
-  group   OrgGroup @relation(fields: [groupId], references: [id])
-  userId  String
-  user    UserOrg  @relation(fields: [userId, orgId], references: [userId, orgId])
-  orgId  String
-  org    Org  @relation(fields: [orgId], references: [id])
+  groupId       String
+  group         OrgGroup @relation(fields: [groupId], references: [id])
+  userId        String
+  user          User     @relation(fields: [userId], references: [id])
+  orgId         String
+  org           Org      @relation(fields: [orgId], references: [id])
+  UserOrg       UserOrg? @relation(fields: [userOrgUserId, userOrgOrgId], references: [userId, orgId])
+  userOrgUserId String?
+  userOrgOrgId  String?
 
   @@id([userId, groupId, orgId])
 }
@@ -215,9 +219,5 @@ model Org {
   leaderboardFeature OrgLeaderboardFeature? @relation("OrgLeaderboardFeature")
   leaderboards       Leaderboard[]
 
-  // rush settings
-  rushOpen      Boolean    @default(false)
-  rushQuestions String[]
-  rushCompletion String? @default("You have successfully submitted your rush form. You will be contacted shortly.")
-  rushes        RushUser[]
+  OrgGroupUser OrgGroupUser[]
 }

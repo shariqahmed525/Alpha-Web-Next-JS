@@ -9,7 +9,7 @@ const Bucket = process.env.S3_BUCKET || ''
 
 export async function StorageUploadObject(pathComponents: string[], fileMime: string, fileData: Buffer) {
   const fileExt = mime.extension(fileMime)
-  const Key = path.join(pathComponents + '.' + fileExt)
+  const Key = path.join(...pathComponents) + '.' + fileExt
 
   await s3.send(new PutObjectCommand({
     Bucket,
@@ -27,6 +27,10 @@ export async function StorageUploadOrgLogo(orgID: string, fileData: Buffer, file
 
 export async function StorageUploadOrgBanner(orgID: string, fileData: Buffer, fileMime: string) {
   return StorageUploadObject(['org', orgID, 'banner'], fileMime, fileData)
+}
+
+export async function StorageUploadRushPicture(rushId: string, fileData: Buffer, fileMime: string) {
+  return StorageUploadObject(['rush', rushId], fileMime, fileData)
 }
 
 export function FileKeyToURL(key: string) {

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { prisma } from "../prisma";
 import { Prisma } from '@prisma/client'
 
@@ -14,6 +15,8 @@ export async function GetUserOrgAndOrg(userId: string, orgId: string) {
     }
   })
 }
+
+export const CacheGetUserOrgAndOrg = cache((userId: string, orgId: string) => GetUserOrgAndOrg(userId, orgId))
 
 export async function GetOrgUserWithPermission(userId: string, orgId: string, scope: string) {
   return await prisma.userOrg.findFirst({
@@ -75,6 +78,19 @@ export function ListUserOrgs(userId: string) {
   })
 
   return userOrgs
+}
+
+export function GetUserSessionData(userId: string) {
+  return prisma.userOrg.findMany({
+    where: { userId },
+    include: {
+      groups: {
+        where: { userId },
+        include: { group: true }
+      },
+      org: true
+    }
+  })
 }
 
 export async function HasPermission(userId: string, orgId: string, scope = 'admin') {
