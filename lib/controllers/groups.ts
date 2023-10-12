@@ -32,18 +32,7 @@ export async function EditGroup(orgGroupId: string, data: Prisma.OrgGroupUpdateI
 }
 
 export async function AddOrgUserToGroup(orgId: string, groupId: string, userId: string) {
-  // return await prisma.orgGroup.update({
-  //   where: { id: groupId },
-  //   data: {
-  //     users: {
-  //       create: {
-  //
-  //       }
-  //     }
-  //   }
-  // })
-  //
-  const x = await prisma.orgGroupUser.create({
+  return await prisma.orgGroupUser.create({
     data: {
       user: {
         connect: { id: userId }
@@ -58,9 +47,6 @@ export async function AddOrgUserToGroup(orgId: string, groupId: string, userId: 
     }
   })
 
-  console.log(x)
-
-  return x
 }
 
 export async function deleteGroup(groupId: string) {

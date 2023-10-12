@@ -181,10 +181,10 @@ model OrgInvite {
 }
 
 model RushUser {
-  id String @id @default(cuid())
-  name String
-  phone String
-  grade String
+  id      String @id @default(cuid())
+  name    String
+  phone   String
+  grade   String
   picture String
 
   questionAnswers Json[]
@@ -206,7 +206,7 @@ model Org {
   ownerId     String
 
   // groups
-  groups OrgGroup[]
+  groups     OrgGroup[]
   groupUsers OrgGroupUser[]
 
   // add user settings
@@ -218,6 +218,12 @@ model Org {
   // features
   leaderboardFeature OrgLeaderboardFeature? @relation("OrgLeaderboardFeature")
   leaderboards       Leaderboard[]
+  RushUser           RushUser[]
 
-  OrgGroupUser OrgGroupUser[]
+
+  rushOpen Boolean @default(false)
+  rushCompletion String @default("Your response has been recorded")
+  rushQuestions Json[]
+
+
 }

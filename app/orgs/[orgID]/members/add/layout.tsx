@@ -13,9 +13,7 @@ const AddMemberLayout = async ({ children, params }: { children: ReactNode, para
   const sessionOrg = session.user.orgs.find(o => o.id === params.orgID)
   if (!sessionOrg) return redirect('/orgs')
 
-  console.log(sessionOrg)
-
-  if (!sessionOrg.scopes.some(scope => scope === 'invite_members')) return redirect(`/orgs/${params.orgID}/members`)
+  if (!sessionOrg.scopes.some(scope => scope === 'invite_members') && !sessionOrg.administrator) return redirect(`/orgs/${params.orgID}/members`)
 
   return <div className="flex h-full">
     {children}

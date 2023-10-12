@@ -117,6 +117,7 @@ CREATE TABLE "OrgGroup" (
     "id" TEXT NOT NULL,
     "orgId" TEXT NOT NULL,
     "memberCount" INTEGER NOT NULL DEFAULT 0,
+    "color" TEXT,
     "name" TEXT NOT NULL,
     "defaultGroup" BOOLEAN NOT NULL DEFAULT false,
     "scopes" TEXT[],
@@ -130,6 +131,19 @@ CREATE TABLE "OrgInvite" (
     "orgId" TEXT NOT NULL,
 
     CONSTRAINT "OrgInvite_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "RushUser" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "phone" TEXT NOT NULL,
+    "grade" TEXT NOT NULL,
+    "picture" TEXT NOT NULL,
+    "questionAnswers" JSONB[],
+    "orgId" TEXT,
+
+    CONSTRAINT "RushUser_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -227,6 +241,9 @@ ALTER TABLE "OrgGroup" ADD CONSTRAINT "OrgGroup_orgId_fkey" FOREIGN KEY ("orgId"
 
 -- AddForeignKey
 ALTER TABLE "OrgInvite" ADD CONSTRAINT "OrgInvite_orgId_fkey" FOREIGN KEY ("orgId") REFERENCES "Org"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "RushUser" ADD CONSTRAINT "RushUser_orgId_fkey" FOREIGN KEY ("orgId") REFERENCES "Org"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Org" ADD CONSTRAINT "Org_ownerId_fkey" FOREIGN KEY ("ownerId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
