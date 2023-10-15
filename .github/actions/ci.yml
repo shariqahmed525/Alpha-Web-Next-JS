@@ -11,34 +11,10 @@ on:
 jobs:
   lint:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v2
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v2
-        with:
-          node-version: 14
-
       - name: Install Dependencies
-        run: npm install
-
-      - name: Run ESLint and Prettier
-        run: |
-          # Install ESLint and Prettier if not already installed globally
-          npm install -g eslint prettier
-          
-          # Run ESLint and Prettier
-          npm run lint  # Replace with your linting script or command
-
-      - name: Check Linting Results
-        run: |
-          # Example command for checking if there are linting errors
-          if [ -f "lint-error-file.txt" ]; then
-            echo "Linting errors found. Please fix them."
-            cat lint-error-file.txt  # Display linting errors
-            exit 1
-          else
-            echo "Linting successful."
-          fi
+        run: yarn
+      - name: Linter
+        run: yarn eslint . --ext .js,.jsx,.ts,.tsx
