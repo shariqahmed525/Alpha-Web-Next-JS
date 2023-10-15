@@ -18,7 +18,7 @@ const UserOrgsPage = async () => {
       <div className="text-4xl font-bold w-full flex items-end p-4 border-b dark:border-neutral-700">Your Orgs</div>
       <div className="grid grid-cols-4 gap-4 p-4">
         {userOrgs.map(userOrg =>
-          <Link href={`/orgs/${userOrg.orgId}`}>
+          <Link key={userOrg.orgId} href={`/orgs/${userOrg.orgId}`}>
             <OrgCard
               key={userOrg.orgId}
               name={userOrg.org.name}

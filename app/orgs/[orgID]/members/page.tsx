@@ -34,7 +34,7 @@ const OrgUsersPage = async ({ params }: { params: { orgID: string } }) => {
           </TableHead>
           <TableBody>
             {users.map(orgUser =>
-              <TableRow>
+              <TableRow key={orgUser.userId}>
                 <td className="flex items-center p-4 dark:text-white">
                   {orgUser.user.image && <img src={orgUser.user.image} className="w-8 h-8 rounded-full mr-4" />}
                   {orgUser.user.name}

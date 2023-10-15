@@ -16,11 +16,12 @@ const RushTable = ({ rushes }: Props) => {
       </TableHead>
       <TableBody>
 
-        {rushes.map(r => <TableRow>
-          <td>
-            <img src={process.env.NEXT_PUBLIC_CDN + r.picture} />
-          </td>
-        </TableRow>
+        {rushes.map(r =>
+          <TableRow key={r.id}>
+            <td>
+              <img src={process.env.NEXT_PUBLIC_CDN + r.picture} />
+            </td>
+          </TableRow>
         )}
       </TableBody>
     </Table>
