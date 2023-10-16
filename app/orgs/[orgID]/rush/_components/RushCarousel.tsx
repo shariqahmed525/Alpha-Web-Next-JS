@@ -8,12 +8,17 @@ import { useState } from "react"
 import { MdDelete, MdSend, MdThumbDown, MdThumbUp } from "react-icons/md"
 import { GiFalling } from 'react-icons/gi'
 import { Session } from 'next-auth'
+import { DropRushServerAction } from "../_actions/drop"
+import { useParams, useRouter } from "next/navigation"
 
 interface CardProps {
   user: RushUser
+  orgId: string
 }
 
-const RushCard = ({ user }: CardProps) => {
+const RushCard = ({ user, orgId }: CardProps) => {
+  const router = useRouter()
+
   return <div className="flex w-full h-full justify-center">
     <div className="max-w-md w-fit h-full flex items-center justify-end">
       <img
@@ -30,7 +35,9 @@ const RushCard = ({ user }: CardProps) => {
             </Heading>
           </div>
           <div>
-            <CircleButton text="Drop" danger icon={<GiFalling />} />
+            <CircleButton text="Drop" danger icon={<GiFalling />} onClick={async () => {
+              await DropRushServerAction(orgId, user.id)
+            }} />
           </div>
         </div>
         <div className="w-full border-y dark:border-neutral-700 p-4">
@@ -66,9 +73,13 @@ interface Props {
 
 const RushCarousel = ({ rushes, session }: Props) => {
   const [current, setCurrent] = useState(0)
+  const params = useParams()
 
   return <div className="w-full h-full">
-    <RushCard user={rushes[0]} />
+    {rushes.map(r =>
+      <RushCard user={r} key={r.id} orgId={String(params.orgID)} />
+    )
+    }
   </div>
 }
 

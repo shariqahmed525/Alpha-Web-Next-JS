@@ -1,3 +1,5 @@
+import { Session } from "next-auth"
+import { SessionContextValue } from "next-auth/react"
 
 export type Permission = {
   name: string
@@ -31,3 +33,11 @@ export const PermissionsInfoList = [
 export type PermissionScopes = typeof PermissionsInfoList[number]['scope']
 
 export const AllPermissionScopes = PermissionsInfoList.map(p => p.scope)
+
+export const HasPermission = (orgId: string, scope: string | string[], session: Session) => {
+  if (!Array.isArray(scope)) scope = [scope]
+
+  const scopes = scope as string[]
+
+  return scopes.every(requiredScope => session.user.orgs.find(({ id }) => id === orgId)?.scopes.some(userScope => userScope === requiredScope))
+}

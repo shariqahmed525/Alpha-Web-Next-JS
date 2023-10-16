@@ -17,8 +17,10 @@ interface Props {
   subItems?: SubItem[]
 }
 
-const NavItem = ({ href, text, active, icon, subItems }: Props) => {
+const NavItem = ({ href, text, icon, subItems }: Props) => {
   const path = usePathname()
+
+  const active = path.endsWith(href)
 
   return <div>
     <Link href={href}>

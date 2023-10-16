@@ -18,3 +18,9 @@ export async function NewRush(data: Prisma.RushUserCreateInput) {
     data
   })
 }
+
+export async function DropRush(rushId: string) {
+  return prisma.rushUser.delete({
+    where: { id: rushId }
+  })
+}

@@ -10,7 +10,7 @@ export const CreateOrgSchema = yup.object({
 
 export const CreateOrgFieldsSchema = yup.object({
   name: yup.string().required(),
-  readableId: yup.string().required(),
+  readableId: yup.string().optional(),
   type: yup.mixed<'Fraternity' | 'Sorority' | 'Other'>().oneOf(['Fraternity', 'Sorority', 'Other']).required(),
 })
 

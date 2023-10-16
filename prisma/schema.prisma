@@ -81,7 +81,7 @@ model UserOrg {
   owner    Boolean  @default(false)
   joinedAt DateTime @default(now())
   scopes   String[]
-  standing String?
+  standing String? @default("Active")
 
   // relations
   groups OrgGroupUser[]
@@ -193,7 +193,7 @@ model RushUser {
 }
 
 model Org {
-  id          String    @id @unique
+  id          String    @id @unique @default(cuid())
   name        String
   type        OrgType
   memberCount Int

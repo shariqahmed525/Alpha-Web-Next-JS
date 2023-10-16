@@ -33,7 +33,7 @@ const RushClientPage = ({ org }: Props) => {
 
   const { trigger } = useMutation(`/api/org/${org.id}/rush`, putter<NewRushBodyType>, {
     onSuccess: () => {
-      router.push('/rush/success')
+      router.push(`/rush/${org.id}/success`)
     }
   })
 

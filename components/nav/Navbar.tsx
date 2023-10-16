@@ -84,7 +84,7 @@ const Navbar = () => {
   const selectedOrg = params.orgID ? data?.user.orgs.find(o => o.id === params.orgID) : null
   const selectedPage = PageInfo[pathname.split('/')[3] || ''] || undefined
 
-  return <div className="w-full h-16 p-4 relative dark:bg-black border-b dark:border-neutral-500 overflow-hidden">
+  return <div className="w-full h-16 p-4 fixed dark:bg-black border-b dark:border-neutral-500 overflow-hidden">
     <div className="flex items-center justify-start absolute inset-y-0 left-4">
       <Link href="/">
         <div className="text-2xl">α</div>
@@ -97,7 +97,7 @@ const Navbar = () => {
       {/* </div> */}
       {status !== 'loading' && !noUser &&
         <NavbarItem
-          href="/orgs"
+          href="/profile"
           title={data?.user.name || ''}
           image={data?.user.image || undefined}
         />}
@@ -123,7 +123,7 @@ const Navbar = () => {
         </div>
         <div className="absolute inset-y-0 right-4 flex items-center justify-center">
           {data?.user
-            ? <Link href="/orgs">
+            ? <Link href="/profile">
               <img
                 src={data?.user.image || '/images/default-profile.png'}
                 className="rounded-full w-8 h-8"

@@ -22,6 +22,8 @@ const UserOrgsPage = async () => {
             <OrgCard
               key={userOrg.orgId}
               name={userOrg.org.name}
+              standing={userOrg.standing || 'Member'}
+              memberCount={userOrg.org.memberCount}
               logo={userOrg.org.logo}
             />
           </Link>
