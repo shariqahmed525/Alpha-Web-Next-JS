@@ -17,10 +17,8 @@ interface Props {
   subItems?: SubItem[]
 }
 
-const NavItem = ({ href, text, icon, subItems }: Props) => {
+const NavItem = ({ href, text, active, icon, subItems }: Props) => {
   const path = usePathname()
-
-  const active = path.endsWith(href)
 
   return <div>
     <Link href={href}>
@@ -35,7 +33,7 @@ const NavItem = ({ href, text, icon, subItems }: Props) => {
       </div>
     </Link>
     {subItems && subItems.length !== 0 &&
-      <div className="overflow-hidden transition-all" style={{ maxHeight: active ? '8rem' : 0 }}>
+      <div className="overflow-hidden transition-all duration-500" style={{ maxHeight: active ? '8rem' : 0 }}>
         <div className="dark:bg-neutral-900 rounded-b-md py-2 px-4 w-full text-sm flex flex-col gap-2">
           {subItems.map((item) =>
             <Link href={item.href} key={item.text} className={`dark:text-neutral-300 flex items-center gap-2 w-full ${path === item.href ? 'dark:text-white' : ''}`}>
