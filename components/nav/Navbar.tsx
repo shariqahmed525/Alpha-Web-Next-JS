@@ -1,7 +1,7 @@
 'use client';
 
-import { useSession } from "next-auth/react"
-import { redirect, useParams, usePathname } from "next/navigation"
+import { useSession, signOut } from "next-auth/react"
+import { redirect, useParams, usePathname, useRouter } from "next/navigation"
 import NavComponent from "./NavComponent";
 import Link from "next/link";
 import { MdDirectionsRun, MdLogin, MdPerson, MdSettings } from "react-icons/md";
@@ -46,9 +46,7 @@ const NavbarItem = ({ href, title, image, icon }: ItemProps) => {
   const pTitle = usePrevious(title)
   const pImage = usePrevious(image)
   const pIcon = usePrevious(icon)
-
   const animateIn = pTitle !== undefined && pTitle !== title
-
   return <div className="flex animate-navbar-in">
     <div className="mx-4 dark:text-neutral-500 font-thin">/</div>
     <div className="relative">
@@ -75,16 +73,22 @@ const NavbarItem = ({ href, title, image, icon }: ItemProps) => {
 }
 
 const Navbar = () => {
+  const session = useSession()
   const params = useParams()
   const pathname = usePathname()
+  const router = useRouter()
   const { data, status } = useSession({ required: false })
-
   const noUser = NoUserPages.includes(pathname)
-
   const selectedOrg = params.orgID ? data?.user.orgs.find(o => o.id === params.orgID) : null
   const selectedPage = PageInfo[pathname.split('/')[3] || ''] || undefined
 
-  return <div className="w-full h-16 p-4 fixed dark:bg-black border-b dark:border-neutral-500 overflow-hidden">
+  const handleOnSignOut = async () => {
+    await signOut({ redirect: false }).then(() => {
+      router.push("/"); // Redirect to the dashboard page after signing out
+    });
+  }
+
+  return <div className="w-full h-16 p-4 fixed bg-white dark:bg-black border-b dark:border-neutral-500 overflow-hidden">
     <div className="flex items-center justify-start absolute inset-y-0 left-4">
       <Link href="/">
         <div className="text-2xl">α</div>
@@ -98,8 +102,8 @@ const Navbar = () => {
       {status !== 'loading' && !noUser &&
         <NavbarItem
           href="/profile"
-          title={data?.user.name || ''}
-          image={data?.user.image || undefined}
+          title={data?.user?.name || ''}
+          image={data?.user?.image || undefined}
         />}
       {selectedOrg && <NavbarItem
         href={`/orgs/${selectedOrg.id}`}
@@ -140,6 +144,13 @@ const Navbar = () => {
         </div>
       </>
     }
+    {
+      session?.data &&
+      <button onClick={handleOnSignOut} className="absolute right-10">
+        <p>Sign Out</p>
+      </button>
+    }
+
   </div>
 }
 
