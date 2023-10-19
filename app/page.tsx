@@ -4,13 +4,13 @@ const taiHeritage = Tai_Heritage_Pro({ weight: '700', subsets: ['latin'] })
 
 export default function Home() {
   return (
-    <div className="space-y-8 bg-neutral-900 pb-8">
+    <div className="space-y-8 dark:bg-neutral-900 pb-8">
       <div className="text-6xl pt-16 px-8 text-center space-y-4">
         <div className="font-semibold">Supercharge Your Org With</div>
         <div className="font-extrabold text-cyan-500">GreekFlow</div>
       </div>
       <div className="px-16">
-        <div className="w-full max-w-screen-lg mx-auto aspect-video bg-neutral-950 rounded-md p-2 shadow-xl shadow-black dark:shadow-neutral-700">
+        <div className="w-full max-w-screen-lg mx-auto aspect-video dark:bg-neutral-950 rounded-md p-2 shadow-xl shadow-black dark:shadow-neutral-700">
           Hello
         </div>
       </div>
