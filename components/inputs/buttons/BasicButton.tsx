@@ -9,7 +9,7 @@ interface ButtonProps {
 }
 
 const BasicButton = ({ text, icon, loading, onClick }: ButtonProps) =>
-  <button type="submit" onClick={onClick} className="w-full hover:bg-black dark:text-neutral-300 hover:dark:text-black font-bold rounded-lg p-2 hover:dark:bg-white/40 transition-all cursor-pointer flex items-center justify-center">
+  <button type="submit" onClick={onClick} className="w-full hover:bg-black dark:text-neutral-300 hover:dark:text-black font-bold rounded-lg p-2 bg-white/20 hover:dark:bg-white/40 transition-all cursor-pointer flex items-center justify-center">
     <>
       {loading ?
         <CircularLoader />

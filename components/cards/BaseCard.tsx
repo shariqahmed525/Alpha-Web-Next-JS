@@ -7,7 +7,7 @@ interface BaseCardProps extends HTMLAttributes<HTMLDivElement> {
 const BaseCard = ({ children, ...props }: BaseCardProps) =>
   <div
     {...props}
-    className={`dark:bg-black bg-neutral-500 rounded-md border dark:border-neutral-700 ${props.className}`}
+    className={`dark:bg-black bg-neutral-500 rounded-md shadow-lg shadow-[#00000090]  ${props.className}`}
   >
     {children}
   </div>

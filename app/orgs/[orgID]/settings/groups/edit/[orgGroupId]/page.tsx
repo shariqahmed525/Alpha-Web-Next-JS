@@ -14,6 +14,7 @@ import PermissionPanel from "../../_components/PermissionPanel"
 import { MdSave } from "react-icons/md"
 import useSWR from "swr"
 import BackButton from "@/components/inputs/buttons/BackButton"
+import BaseCard from "@/components/cards/BaseCard"
 
 const EditOrgGroupPage = () => {
   const { orgID, orgGroupId } = useParams()
@@ -58,6 +59,8 @@ const EditOrgGroupPage = () => {
   if (isLoading || !group) return <div>Loading</div>
 
   return (
+    <div className="w-full h-full flex items-center justify-center">
+    <BaseCard className="p-6 py-12">
     <div className="flex flex-col h-full space-y-2">
       <BackButton />
       <div className="w-full pb-4">
@@ -94,6 +97,8 @@ const EditOrgGroupPage = () => {
           text="Save"
         />
       </div>
+    </div>
+    </BaseCard>
     </div>
   )
 }

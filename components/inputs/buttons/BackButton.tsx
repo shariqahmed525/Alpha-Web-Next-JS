@@ -1,7 +1,11 @@
 import { useRouter } from "next/navigation"
 import { MdArrowBack } from "react-icons/md"
 
-const BackButton = () => {
+interface BackButtonProps {
+  noText?: boolean
+}
+
+const BackButton = ({noText} : BackButtonProps) => {
   const router = useRouter()
 
   return <div
@@ -11,9 +15,12 @@ const BackButton = () => {
     <div className="mr-2">
       <MdArrowBack />
     </div>
+    {
+      !noText &&
     <div>
       Back
     </div>
+    }
   </div>
 }
 
