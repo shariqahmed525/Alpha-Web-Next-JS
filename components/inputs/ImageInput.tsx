@@ -20,7 +20,7 @@ const ImageInput = ({ imageName, className, preview, ...props }: ImageInputProps
       {previewUrl
         ? <img alt="uploaded file" src={previewUrl} className="w-full h-full object-cover rounded-lg hover:opacity-50 opacity-100 transition-all" />
         : <div>
-          <MdOutlineFileUpload size={24} className="text-neutral-500" />
+          <MdOutlineFileUpload size={24} className="dark:text-neutral-500 text-neutral-950" />
         </div>}
       <input ref={ref} type="file" className="hidden" {...props} />
     </label>

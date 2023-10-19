@@ -12,6 +12,7 @@ import { Heading, SubHeading } from "@/components/text/Headings";
 import Link from "next/link";
 import BasicButton from "@/components/inputs/buttons/BasicButton";
 import { Table, TableBody, TableContainer, TableHead, TableRow } from "@/components/tables/TableComponents";
+import BaseCard from "@/components/cards/BaseCard";
 
 
 const OrgGroupsPage = ({ params }: { params: { orgID: string } }) => {
@@ -20,67 +21,74 @@ const OrgGroupsPage = ({ params }: { params: { orgID: string } }) => {
 
   if (!groups) return <div>Loading</div>
 
-  return <div className="w-full h-full flex flex-col dark:bg-black space-y-2">
-    <div>
-      <SubHeading>Default Group</SubHeading>
-      {groups.filter(g => g.defaultGroup).map(g =>
-        <div
-          key={g.id}
-          className="p-4 rounded-xl dark:bg-neutral-800 flex items-center px-4 cursor-pointer hover:dark:bg-neutral-700 transition-all"
-          onClick={() => router.push(`/orgs/${params.orgID}/settings/groups/edit/${g.id}`)}
-        >
-          <div className="mr-4">
-            <MdPerson size={32} />
-          </div>
-          <div className="grow">
-            <div className="font-bold">{g.name}</div>
-            <div className="text-sm dark:text-neutral-200 text-neutral-800">Everyone who joins will automatically be added to this group.</div>
-          </div>
-          <div>
-            <MdArrowForward size={24} />
-          </div>
-        </div>
-      )}
-    </div>
-    <div>
-      <SubHeading>Other Groups</SubHeading>
-      <div className="space-y-4 p-2">
-        <div
-          className="p-2 rounded-xl dark:bg-neutral-800 flex items-center px-4 cursor-pointer hover:dark:bg-neutral-700 transition-all"
-          onClick={() => router.push(`/orgs/${params.orgID}/settings/groups/create`)}
-        >
-          <div className="mr-4 p-1 border-2 border-dashed dark:border-white rounded-md">
-            <MdAdd size={24} />
-          </div>
-          <div className="grow">
-            <div className="font-medium">Create New Group</div>
-          </div>
-          <div>
-            {/* <MdArrowForward size={20} /> */}
-          </div>
-        </div>
-        <div className="px-2 space-y-4">
-          {groups.filter(g => !g.defaultGroup).map(g =>
-            <div
-              key={g.id}
-              className="p-2 rounded-xl dark:bg-neutral-800 flex items-center px-4 cursor-pointer hover:dark:bg-neutral-700 transition-all"
-              onClick={() => router.push(`/orgs/${params.orgID}/settings/groups/edit/${g.id}`)}
-            >
-              <div className="mr-4">
-                <MdPerson size={24} />
+  return (
+    <div className="w-full h-full flex items-center justify-center">
+      <BaseCard className="p-6 py-12">
+        <div className="w-full h-full flex flex-col dark:bg-black space-y-2">
+          <div className="flex flex-col gap-y-4 mb-3">
+            <SubHeading>Default Group</SubHeading>
+            {groups.filter(g => g.defaultGroup).map(g =>
+              <div
+                key={g.id}
+                className="p-4 rounded-xl dark:bg-neutral-800 bg-neutral-900  flex items-center px-4 cursor-pointer hover:dark:bg-neutral-700 hover:bg-neutral-600 transition-all"
+                onClick={() => router.push(`/orgs/${params.orgID}/settings/groups/edit/${g.id}`)}
+              >
+                <div className="mr-4">
+                  <MdPerson color="white" size={32} />
+                </div>
+                <div className="grow">
+                  <div className="font-bold text-[white]">{g.name}</div>
+                  <div className="text-sm dark:text-neutral-200 text-[white]/80">Everyone who joins will automatically be added to this group.</div>
+                </div>
+                <div>
+                  <MdArrowForward color="white" size={24} />
+                </div>
               </div>
-              <div className="grow">
-                <div className="font-medium">{g.name}</div>
+            )}
+          </div>
+          <div className="flex flex-col ">
+            <SubHeading>Other Groups</SubHeading>
+            <div className="space-y-4 p-2">
+              <div
+                className="p-2 rounded-xl dark:bg-neutral-800 bg-neutral-900 flex items-center px-4 cursor-pointer hover:bg-neutral-600 hover:dark:bg-neutral-700 transition-all"
+                onClick={() => router.push(`/orgs/${params.orgID}/settings/groups/create`)}
+              >
+                <div className="mr-4 p-1 border-2 border-dashed dark:border-white rounded-md">
+                  <MdAdd color="white" size={24} />
+                </div>
+                <div className="grow">
+                  <div className="font-medium text-[white]">Create New Group</div>
+                </div>
+                <div>
+                  {/* <MdArrowForward size={20} /> */}
+                </div>
               </div>
-              <div>
-                <MdArrowForward size={20} />
+              <div className="px-2 space-y-4">
+                {groups.filter(g => !g.defaultGroup).map(g =>
+                  <div
+                    key={g.id}
+                    className="p-2 rounded-xl dark:bg-neutral-800  flex items-center px-4 cursor-pointer hover:dark:bg-neutral-700 transition-all"
+                    onClick={() => router.push(`/orgs/${params.orgID}/settings/groups/edit/${g.id}`)}
+                  >
+                    <div className="mr-4">
+                      <MdPerson size={24} />
+                    </div>
+                    <div className="grow">
+                      <div className="font-medium">{g.name}</div>
+                    </div>
+                    <div>
+                      <MdArrowForward size={20} />
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
-          )}
+          </div>
         </div>
-      </div>
+      </BaseCard>
     </div>
-  </div>
+  )
+
 
   //
   // const { data: groups, isLoading } = useSWR(`/api/org/${params.orgID}/groups`, fetcher<OrgGroup[]>)

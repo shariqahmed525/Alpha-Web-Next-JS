@@ -1,11 +1,10 @@
 'use client';
 
-import { useSession, signOut } from "next-auth/react"
+import { useSession } from "next-auth/react"
 import { redirect, useParams, usePathname, useRouter } from "next/navigation"
-import NavComponent from "./NavComponent";
 import Link from "next/link";
 import { MdDirectionsRun, MdLogin, MdPerson, MdSettings } from "react-icons/md";
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useRef , useCallback } from "react";
 
 interface ItemProps {
   href: string
@@ -82,11 +81,11 @@ const Navbar = () => {
   const selectedOrg = params.orgID ? data?.user.orgs.find(o => o.id === params.orgID) : null
   const selectedPage = PageInfo[pathname.split('/')[3] || ''] || undefined
 
-  const handleOnSignOut = async () => {
-    await signOut({ redirect: false }).then(() => {
-      router.push("/"); // Redirect to the dashboard page after signing out
-    });
-  }
+ 
+
+  const handleOnSignOut = useCallback( () => {
+     router.push("/");
+  }, [router]);
 
   return <div className="w-full h-16 p-4 fixed bg-white dark:bg-black border-b dark:border-neutral-500 overflow-hidden">
     <div className="flex items-center justify-start absolute inset-y-0 left-4">
@@ -144,12 +143,7 @@ const Navbar = () => {
         </div>
       </>
     }
-    {
-      session?.data &&
-      <button onClick={handleOnSignOut} className="absolute right-10">
-        <p>Sign Out</p>
-      </button>
-    }
+   
 
   </div>
 }
